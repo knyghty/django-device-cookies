@@ -12,7 +12,6 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-      day: "monday"
     cooldown:
       default-days: 7
     groups:
