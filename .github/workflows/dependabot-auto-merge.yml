@@ -21,11 +21,10 @@ jobs:
           PR_URL: ${{ github.event.pull_request.html_url }}
         run: |
           gh pr merge --squash --auto "$PR_URL" ||
-            gh pr merge --squash "$PR_URL" ||
-            echo "::warning::Could not enable auto-merge or merge directly"
+            echo "::warning::Could not enable auto-merge"
       - name: Approve
         if: >-
-          contains(fromJSON('["github_actions", "github-actions", "pre_commit", "pre-commit"]'), steps.metadata.outputs.package-ecosystem)
+          contains(fromJSON('["github_actions", "github-actions", "pre_commit"]'), steps.metadata.outputs.package-ecosystem)
           || steps.metadata.outputs.update-type != 'version-update:semver-major'
         env:
           GH_TOKEN: ${{ github.token }}
