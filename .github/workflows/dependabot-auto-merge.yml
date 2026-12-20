@@ -25,7 +25,7 @@ jobs:
             echo "::warning::Could not enable auto-merge or merge directly"
       - name: Approve
         if: >-
-          contains(fromJSON('["github_actions", "github-actions"]'), steps.metadata.outputs.package-ecosystem)
+          contains(fromJSON('["github_actions", "github-actions", "pre_commit", "pre-commit"]'), steps.metadata.outputs.package-ecosystem)
           || steps.metadata.outputs.update-type != 'version-update:semver-major'
         env:
           GH_TOKEN: ${{ github.token }}
