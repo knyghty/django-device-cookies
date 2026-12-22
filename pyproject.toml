@@ -44,10 +44,11 @@ dev = ["coverage[toml]", "django-allauth", "prek", "pytest", "pytest-django", "t
 
 [tool.coverage.run]
 branch = true
+relative_files = true
 source = ["django_device_cookies"]
 
 [tool.hatch.build.targets.sdist]
-exclude = ["/tests"]
+only-include = ["django_device_cookies"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["django_device_cookies"]
