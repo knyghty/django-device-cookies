@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling>=1.27"]
+requires = ["hatchling>=1.27", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 [project]
@@ -28,12 +28,12 @@ classifiers = [
 ]
 dependencies = ["django>=5.2"]
 description = "Login throttling with device cookies"
+dynamic = ["version"]
 license = "MIT"
 license-files = ["LICENSE"]
 name = "django-device-cookies"
 readme = "README.rst"
 requires-python = ">=3.10"
-version = "0.5.0"
 
 [project.urls]
 Homepage = "https://github.com/knyghty/django-device-cookies"
@@ -52,6 +52,9 @@ only-include = ["django_device_cookies"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["django_device_cookies"]
+
+[tool.hatch.version]
+source = "vcs"
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "tests.settings"
